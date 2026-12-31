@@ -1,0 +1,54 @@
+{
+  "$schema": "https://raw.githubusercontent.com/StoryUniverseStudio/asset-format/v1.8.0/asset.schema.json",
+  "schema": 1,
+  "name": "foot-detail",
+  "title": "Foot detail",
+  "description": "A Blender effect that adds nails, folds, tendons and veins to human feet as real shape.",
+  "version": "1.0.0",
+  "type": "effect",
+  "license": "CC0-1.0",
+  "repository": "https://github.com/StoryUniverseStudio/foot-detail",
+  "tags": ["character", "foot", "human", "nail", "skin", "toe", "vein"],
+  "thumbnail": "images/thumbnail.jpg",
+  "blender": {"tested": "5.3"},
+  "interface": {
+    "offers": [
+      {
+        "name": "Foot detail",
+        "kind": "node_group",
+        "file": "Foot detail.blend",
+        "settings": [
+          {
+            "name": "Age",
+            "type": "number",
+            "default": 30.0,
+            "min": 0.0,
+            "max": 100.0,
+            "description": "In years. Folds, tendons and veins grow with it"
+          },
+          {"name": "Folds", "type": "number", "unit": "factor", "default": 1.0, "min": 0.0, "max": 2.0, "description": "Over the joints"},
+          {"name": "Tendons", "type": "number", "unit": "factor", "default": 0.5, "min": 0.0, "max": 2.0},
+          {"name": "Veins", "type": "number", "unit": "factor", "default": 0.5, "min": 0.0, "max": 2.0},
+          {
+            "name": "Nail length",
+            "type": "number",
+            "unit": "m",
+            "default": 0.0,
+            "min": 0.0,
+            "max": 0.004,
+            "description": "Past the end of the toe"
+          },
+          {"name": "Seed", "type": "integer", "default": 1, "min": 0, "max": 1000},
+          {
+            "name": "Detail",
+            "type": "choice",
+            "default": "Hero",
+            "choices": ["Hero", "Standard", "Background"],
+            "description": "Hero for close-ups, Standard for a few metres away, Background for filling a scene"
+          }
+        ],
+        "slots": ["Nail"]
+      }
+    ]
+  }
+}
